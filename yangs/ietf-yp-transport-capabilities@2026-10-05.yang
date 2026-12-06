@@ -76,7 +76,7 @@ module ietf-yp-transport-capabilities {
   identity security-protocol {
     description
       "Identity for YANG notifications security protocols
-      version.";
+       versions.";
   }
 
   identity dtls12 {
@@ -135,8 +135,8 @@ module ietf-yp-transport-capabilities {
             }
           }
           description
-            "Indicates the supported YANG notifications transport
-             encryption protocols.";
+            "Indicates the supported YANG notifications security
+             protocol versions.";
         }
         leaf-list notification-encoding-format {
           type identityref {
