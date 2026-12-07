@@ -367,6 +367,7 @@ Internet-Draft  YANG Notification Transport Capabilities   December 2026
      // RFC Ed.: update the ysv:version to "1.0.0" at publication
      // and remove this note.
      revision 2026-12-06 {
+       ysv:version "0.1.0";
        description
          "Initial revision.";
        reference
@@ -375,7 +376,7 @@ Internet-Draft  YANG Notification Transport Capabilities   December 2026
 
      identity security-protocol {
        description
-         "Identity for YANG notifications security protocols
+         "Identity for YANG notifications security protocol
           versions.";
      }
 
@@ -385,7 +386,6 @@ Internet-Draft  YANG Notification Transport Capabilities   December 2026
          "Indicates DTLS Protocol Version 1.2. DTLS 1.2 is obsolete,
           and thus it is NOT RECOMMENDED to enable this protocol
           version.";
-       reference
 
 
 
@@ -394,6 +394,7 @@ Wu, et al.                 Expires 9 June 2027                  [Page 7]
 Internet-Draft  YANG Notification Transport Capabilities   December 2026
 
 
+       reference
          "RFC 6347: The Datagram Transport Layer Security (DTLS)
           Protocol Version 1.2.";
      }
@@ -441,7 +442,6 @@ Internet-Draft  YANG Notification Transport Capabilities   December 2026
                type identityref {
                  base tlscmn:tls-version-base;
                }
-             }
 
 
 
@@ -450,6 +450,7 @@ Wu, et al.                 Expires 9 June 2027                  [Page 8]
 Internet-Draft  YANG Notification Transport Capabilities   December 2026
 
 
+             }
              description
                "Indicates the supported YANG notifications security
                 protocol versions.";
@@ -496,7 +497,6 @@ Internet-Draft  YANG Notification Transport Capabilities   December 2026
    Prefix: yptc
    Reference: RFC XXXX (RFC Ed.: replace XXXX with actual RFC number
      and remove this note.)
-
 
 
 
@@ -776,8 +776,8 @@ Appendix A.  Usage Example of interaction with UDP-Notif and HTTPS-Notif
      <content-schema>
        <module>ietf-system-capabilities@2022-02-17</module>
        <module>ietf-notification-capabilities@2022-02-17</module>
-       <module>ietf-yp-transport-capabilities@2026-10-05</module>
-     </content-schema>
+       <module>ietf-yp-transport-capabilities@2026-12-06</module>
+       <module>ietf-https-notif-transport@2026-06-30</module>
 
 
 
@@ -786,6 +786,10 @@ Wu, et al.                 Expires 9 June 2027                 [Page 14]
 Internet-Draft  YANG Notification Transport Capabilities   December 2026
 
 
+       <module>ietf-udp-notif-transport@2026-11-17</module>
+       <module>ietf-subscribed-notifications@2019-09-09</module>
+       <module>ietf-tls-common@2024-10-10</module>
+     </content-schema>
      <!-- revision date, contact, etc. -->
      <description>Server Capability Discovery</description>
      <content-data>
@@ -796,33 +800,25 @@ Internet-Draft  YANG Notification Transport Capabilities   December 2026
    ilities">
              <transport-capability>
                <transport-protocol>hnt:https</transport-protocol>
-               <notification-encoding-format>
-                 sn:encode-xml
-               </notification-encoding-format>
-               <notification-encoding-format>
-                 sn:encode-json
-               </notification-encoding-format>
-               <transport-security-protocol>
-                 tlscmn:tls12
-               </transport-security-protocol>
-               <transport-security-protocol>
-                 tlscmn:tls13
-               </transport-security-protocol>
+               <notification-encoding-format>sn:encode-xml</notificatio\
+   n-encoding-format>
+               <notification-encoding-format>sn:encode-json</notificati\
+   on-encoding-format>
+               <transport-security-protocol>tlscmn:tls12</transport-sec\
+   urity-protocol>
+               <transport-security-protocol>tlscmn:tls13</transport-sec\
+   urity-protocol>
              </transport-capability>
              <transport-capability>
                <transport-protocol>unt:udp-notif</transport-protocol>
-               <notification-encoding-format>
-                 sn:encode-json
-               </notification-encoding-format>
-               <notification-encoding-format>
-                 unt:encode-cbor
-               </notification-encoding-format>
-               <transport-security-protocol>
-                 dtls12
-               </transport-security-protocol>
-               <transport-security-protocol>
-                 dtls13
-               </transport-security-protocol>
+               <notification-encoding-format>sn:encode-json</notificati\
+   on-encoding-format>
+               <notification-encoding-format>unt:encode-cbor</notificat\
+   ion-encoding-format>
+               <transport-security-protocol>dtls12</transport-security-\
+   protocol>
+               <transport-security-protocol>dtls13</transport-security-\
+   protocol>
              </transport-capability>
            </transport-capabilities>
          </notc:subscription-capabilities>
@@ -834,6 +830,10 @@ Internet-Draft  YANG Notification Transport Capabilities   December 2026
    capabilities from the NETCONF or RESTCONF server.  For example, the
    client sends <get> request message to the server to query from the
    server.
+
+
+
+
 
 
 
@@ -902,10 +902,11 @@ Internet-Draft  YANG Notification Transport Capabilities   December 2026
 
    <rpc-reply xmlns="urn:ietf:params:xml:ns:netconf:base:1.0"
      xmlns:sysc="urn:ietf:params:xml:ns:yang:ietf-system-capabilities"
-     xmlns:notc="urn:ietf:params:xml:ns:yang:ietf-notification-capabilitie\
-   s"
+     xmlns:notc="urn:ietf:params:xml:ns:yang:ietf-notification-capabili\
+   ties"
      xmlns:hnt="urn:ietf:params:xml:ns:yang:ietf-https-notif-transport"
-     xmlns:sn="urn:ietf:params:xml:ns:yang:ietf-subscribed-notifications"
+     xmlns:sn="urn:ietf:params:xml:ns:yang:ietf-subscribed-notification\
+   s"
      xmlns:unt="urn:ietf:params:xml:ns:yang:ietf-udp-notif-transport"
      xmlns:tlscmn="urn:ietf:params:xml:ns:yang:ietf-tls-common"
      message-id="101">
@@ -913,29 +914,29 @@ Internet-Draft  YANG Notification Transport Capabilities   December 2026
        <sysc:system-capabilities>
          <notc:subscription-capabilities>
            <transport-capabilities
-             xmlns="urn:ietf:params:xml:ns:yang:ietf-yp-transport-capabili\
-           ties">
+             xmlns="urn:ietf:params:xml:ns:yang:ietf-yp-transport-capab\
+   ilities">
              <transport-capability>
                <transport-protocol>hnt:https</transport-protocol>
-               <notification-encoding-format>sn:encode-xml</notification-e\
-             ncoding-format>
-               <notification-encoding-format>sn:encode-json</notification-\
-             encoding-format>
-               <transport-security-protocol>tlscmn:tls12</transport-securi\
-             ty-protocol>
-               <transport-security-protocol>tlscmn:tls13</transport-securi\
-             ty-protocol>
+               <notification-encoding-format>sn:encode-xml</notificatio\
+   n-encoding-format>
+               <notification-encoding-format>sn:encode-json</notificati\
+   on-encoding-format>
+               <transport-security-protocol>tlscmn:tls12</transport-sec\
+   urity-protocol>
+               <transport-security-protocol>tlscmn:tls13</transport-sec\
+   urity-protocol>
              </transport-capability>
              <transport-capability>
                <transport-protocol>unt:udp-notif</transport-protocol>
-               <notification-encoding-format>sn:encode-json</notification-\
-             encoding-format>
-               <notification-encoding-format>unt:encode-cbor</notification\
-             -encoding-format>
-               <transport-security-protocol>tlscmn:dtls12</transport-secur\
-             ity-protocol>
-               <transport-security-protocol>tlscmn:dtls13</transport-secur\
-             ity-protocol>
+               <notification-encoding-format>sn:encode-json</notificati\
+   on-encoding-format>
+               <notification-encoding-format>unt:encode-cbor</notificat\
+   ion-encoding-format>
+               <transport-security-protocol>dtls12</transport-security-\
+   protocol>
+               <transport-security-protocol>dtls13</transport-security-\
+   protocol>
              </transport-capability>
            </transport-capabilities>
          </notc:subscription-capabilities>
@@ -944,7 +945,6 @@ Internet-Draft  YANG Notification Transport Capabilities   December 2026
    </rpc-reply>
 
 Authors' Addresses
-
 
 
 

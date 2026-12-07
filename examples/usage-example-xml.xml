@@ -11,7 +11,11 @@
   <content-schema>
     <module>ietf-system-capabilities@2022-02-17</module>
     <module>ietf-notification-capabilities@2022-02-17</module>
-    <module>ietf-yp-transport-capabilities@2026-10-05</module>
+    <module>ietf-yp-transport-capabilities@2026-12-06</module>
+    <module>ietf-https-notif-transport@2026-06-30</module>
+    <module>ietf-udp-notif-transport@2026-11-17</module>
+    <module>ietf-subscribed-notifications@2019-09-09</module>
+    <module>ietf-tls-common@2024-10-10</module>
   </content-schema>
   <!-- revision date, contact, etc. -->
   <description>Server Capability Discovery</description>
@@ -22,33 +26,17 @@
           xmlns="urn:ietf:params:xml:ns:yang:ietf-yp-transport-capabilities">
           <transport-capability>
             <transport-protocol>hnt:https</transport-protocol>
-            <notification-encoding-format>
-              sn:encode-xml
-            </notification-encoding-format>
-            <notification-encoding-format>
-              sn:encode-json
-            </notification-encoding-format>
-            <transport-security-protocol>
-              tlscmn:tls12
-            </transport-security-protocol>
-            <transport-security-protocol>
-              tlscmn:tls13
-            </transport-security-protocol>
+            <notification-encoding-format>sn:encode-xml</notification-encoding-format>
+            <notification-encoding-format>sn:encode-json</notification-encoding-format>
+            <transport-security-protocol>tlscmn:tls12</transport-security-protocol>
+            <transport-security-protocol>tlscmn:tls13</transport-security-protocol>
           </transport-capability>
           <transport-capability>
             <transport-protocol>unt:udp-notif</transport-protocol>
-            <notification-encoding-format>
-              sn:encode-json
-            </notification-encoding-format>
-            <notification-encoding-format>
-              unt:encode-cbor
-            </notification-encoding-format>
-            <transport-security-protocol>
-              dtls12
-            </transport-security-protocol>
-            <transport-security-protocol>
-              dtls13
-            </transport-security-protocol>
+            <notification-encoding-format>sn:encode-json</notification-encoding-format>
+            <notification-encoding-format>unt:encode-cbor</notification-encoding-format>
+            <transport-security-protocol>dtls12</transport-security-protocol>
+            <transport-security-protocol>dtls13</transport-security-protocol>
           </transport-capability>
         </transport-capabilities>
       </notc:subscription-capabilities>

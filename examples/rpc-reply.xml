@@ -13,33 +13,17 @@
           xmlns="urn:ietf:params:xml:ns:yang:ietf-yp-transport-capabilities">
           <transport-capability>
             <transport-protocol>hnt:https</transport-protocol>
-            <notification-encoding-format>
-              sn:encode-xml
-            </notification-encoding-format>
-            <notification-encoding-format>
-              sn:encode-json
-            </notification-encoding-format>
-            <transport-security-protocol>
-              tlscmn:tls12
-            </transport-security-protocol>
-            <transport-security-protocol>
-              tlscmn:tls13
-            </transport-security-protocol>
+            <notification-encoding-format>sn:encode-xml</notification-encoding-format>
+            <notification-encoding-format>sn:encode-json</notification-encoding-format>
+            <transport-security-protocol>tlscmn:tls12</transport-security-protocol>
+            <transport-security-protocol>tlscmn:tls13</transport-security-protocol>
           </transport-capability>
           <transport-capability>
             <transport-protocol>unt:udp-notif</transport-protocol>
-            <notification-encoding-format>
-              sn:encode-json
-            </notification-encoding-format>
-            <notification-encoding-format>
-              unt:encode-cbor
-            </notification-encoding-format>
-            <transport-security-protocol>
-              dtls12
-            </transport-security-protocol>
-            <transport-security-protocol>
-              dtls13
-            </transport-security-protocol>
+            <notification-encoding-format>sn:encode-json</notification-encoding-format>
+            <notification-encoding-format>unt:encode-cbor</notification-encoding-format>
+            <transport-security-protocol>dtls12</transport-security-protocol>
+            <transport-security-protocol>dtls13</transport-security-protocol>
           </transport-capability>
         </transport-capabilities>
       </notc:subscription-capabilities>

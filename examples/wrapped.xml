@@ -1,16 +1,29 @@
 =============== NOTE: '\' line wrapping per RFC 8792 ================
 
-<rpc-reply xmlns="urn:ietf:params:xml:ns:netconf:base:1.0"
+<?xml version="1.0" encoding="UTF-8"?>
+<instance-data-set
+  xmlns="urn:ietf:params:xml:ns:yang:ietf-yang-instance-data"
   xmlns:sysc="urn:ietf:params:xml:ns:yang:ietf-system-capabilities"
   xmlns:notc="urn:ietf:params:xml:ns:yang:ietf-notification-capabili\
 ties"
   xmlns:hnt="urn:ietf:params:xml:ns:yang:ietf-https-notif-transport"
   xmlns:sn="urn:ietf:params:xml:ns:yang:ietf-subscribed-notification\
 s"
-  xmlns:unt="urn:ietf:params:xml:ns:yang:ietf-udp-notif-transport"
   xmlns:tlscmn="urn:ietf:params:xml:ns:yang:ietf-tls-common"
-  message-id="101">
-  <data>
+  xmlns:unt="urn:ietf:params:xml:ns:yang:ietf-udp-notif-transport">
+  <name>acme-router-notification-capabilities</name>
+  <content-schema>
+    <module>ietf-system-capabilities@2022-02-17</module>
+    <module>ietf-notification-capabilities@2022-02-17</module>
+    <module>ietf-yp-transport-capabilities@2026-12-06</module>
+    <module>ietf-https-notif-transport@2026-06-30</module>
+    <module>ietf-udp-notif-transport@2026-11-17</module>
+    <module>ietf-subscribed-notifications@2019-09-09</module>
+    <module>ietf-tls-common@2024-10-10</module>
+  </content-schema>
+  <!-- revision date, contact, etc. -->
+  <description>Server Capability Discovery</description>
+  <content-data>
     <sysc:system-capabilities>
       <notc:subscription-capabilities>
         <transport-capabilities
@@ -18,36 +31,28 @@ s"
 ilities">
           <transport-capability>
             <transport-protocol>hnt:https</transport-protocol>
-            <notification-encoding-format>
-              sn:encode-xml
-            </notification-encoding-format>
-            <notification-encoding-format>
-              sn:encode-json
-            </notification-encoding-format>
-            <transport-security-protocol>
-              tlscmn:tls12
-            </transport-security-protocol>
-            <transport-security-protocol>
-              tlscmn:tls13
-            </transport-security-protocol>
+            <notification-encoding-format>sn:encode-xml</notificatio\
+n-encoding-format>
+            <notification-encoding-format>sn:encode-json</notificati\
+on-encoding-format>
+            <transport-security-protocol>tlscmn:tls12</transport-sec\
+urity-protocol>
+            <transport-security-protocol>tlscmn:tls13</transport-sec\
+urity-protocol>
           </transport-capability>
           <transport-capability>
             <transport-protocol>unt:udp-notif</transport-protocol>
-            <notification-encoding-format>
-              sn:encode-json
-            </notification-encoding-format>
-            <notification-encoding-format>
-              unt:encode-cbor
-            </notification-encoding-format>
-            <transport-security-protocol>
-              dtls12
-            </transport-security-protocol>
-            <transport-security-protocol>
-              dtls13
-            </transport-security-protocol>
+            <notification-encoding-format>sn:encode-json</notificati\
+on-encoding-format>
+            <notification-encoding-format>unt:encode-cbor</notificat\
+ion-encoding-format>
+            <transport-security-protocol>dtls12</transport-security-\
+protocol>
+            <transport-security-protocol>dtls13</transport-security-\
+protocol>
           </transport-capability>
         </transport-capabilities>
       </notc:subscription-capabilities>
     </sysc:system-capabilities>
-  </data>
-</rpc-reply>
+  </content-data>
+</instance-data-set>
