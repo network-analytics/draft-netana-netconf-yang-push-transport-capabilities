@@ -4,7 +4,6 @@
   xmlns:hnt="urn:ietf:params:xml:ns:yang:ietf-https-notif-transport"
   xmlns:sn="urn:ietf:params:xml:ns:yang:ietf-subscribed-notifications"
   xmlns:unt="urn:ietf:params:xml:ns:yang:ietf-udp-notif-transport"
-  xmlns:tlscmn="urn:ietf:params:xml:ns:yang:ietf-tls-common"
   message-id="101">
   <data>
     <sysc:system-capabilities>
@@ -15,8 +14,8 @@
             <transport-protocol>hnt:https</transport-protocol>
             <notification-encoding-format>sn:encode-xml</notification-encoding-format>
             <notification-encoding-format>sn:encode-json</notification-encoding-format>
-            <transport-security-protocol>tlscmn:tls12</transport-security-protocol>
-            <transport-security-protocol>tlscmn:tls13</transport-security-protocol>
+            <transport-security-protocol>tls12</transport-security-protocol>
+            <transport-security-protocol>tls13</transport-security-protocol>
           </transport-capability>
           <transport-capability>
             <transport-protocol>unt:udp-notif</transport-protocol>

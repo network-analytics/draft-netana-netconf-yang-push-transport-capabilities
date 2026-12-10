@@ -193,8 +193,8 @@
             target="I-D.ietf-netconf-udp-notif" /> transports for configured subscriptions.</li>
 
         <li>YANG notifications encoding formats supported by the NETCONF/RESTCONF server. This
-          includes XML <xref target="RFC7950" />, JSON <xref target="RFC7951" /> or CBOR <xref
-            target="RFC9254" />.</li>
+          includes XML <xref target="RFC7950"/>, JSON <xref target="RFC7951"/> or CBOR <xref
+            target="RFC9254"/>.</li>
 
         <li>Security protocols supported for protecting connections for YANG notifications. This includes <xref
             target="RFC6347">DTLS 1.2</xref>, <xref target="RFC9147">DTLS 1.3</xref>, <xref
@@ -482,6 +482,19 @@ Reference: RFC XXXX (RFC Ed.: replace XXXX with actual RFC number
       </section>
     </section>
 
+    <section anchor="operational-cons" title="Operational Considerations">
+      <t>
+        Implementations using CBOR to encode the
+        'transport-security-protocol' leaf-list need to use CBOR
+        tag 44 with the enumeration names rather than their
+        assigned integer values, as specified in
+        <xref target="RFC9254" section="6.12"/>.
+        This avoids ambiguity arising from overlapping integer
+        values in the 'tls-version' and 'dtls-version' types
+        defined in the 'iana-tls-profile' module.
+      </t>
+    </section>
+
     <section anchor="security" title="Security Considerations">
       <t>This section is modeled after the template described in <xref section="3.7.1" target="RFC9907"/>.</t>
 
@@ -545,7 +558,7 @@ Email: wangw36@chinatelecom.cn</artwork>
       <t>The authors would like to thank Mohamed Boucadair,
         Kent Watsen, Jan Lindblad, Reshad Rahman, Xiao Min, Per
 				Andersson, Rob Wilton, Paul Aitken, Christian Huitema, David
-				Black and Mahesh Jethanandani  for their review and valuable
+				Black and Mahesh Jethanandani for their review and valuable
         comments.</t>
     </section>
   </middle>
@@ -593,8 +606,8 @@ Email: wangw36@chinatelecom.cn</artwork>
       <t>The following instance-data example describes the notification
         transport capabilities of a hypothetical "acme-router". The following examples
         use the line-folding strategy defined in <xref target="RFC8792"/>.</t>
-      <t>TODO: update examples</t>
-      <sourcecode type="xml"><![CDATA[
+
+        <sourcecode type="xml"><![CDATA[
 =============== NOTE: '\' line wrapping per RFC 8792 ================
 
 <?xml version="1.0" encoding="UTF-8"?>
@@ -606,7 +619,6 @@ ties"
   xmlns:hnt="urn:ietf:params:xml:ns:yang:ietf-https-notif-transport"
   xmlns:sn="urn:ietf:params:xml:ns:yang:ietf-subscribed-notification\
 s"
-  xmlns:tlscmn="urn:ietf:params:xml:ns:yang:ietf-tls-common"
   xmlns:unt="urn:ietf:params:xml:ns:yang:ietf-udp-notif-transport">
   <name>acme-router-notification-capabilities</name>
   <content-schema>
@@ -632,10 +644,10 @@ ilities">
 n-encoding-format>
             <notification-encoding-format>sn:encode-json</notificati\
 on-encoding-format>
-            <transport-security-protocol>tlscmn:tls12</transport-sec\
-urity-protocol>
-            <transport-security-protocol>tlscmn:tls13</transport-sec\
-urity-protocol>
+            <transport-security-protocol>tls12</transport-security-p\
+rotocol>
+            <transport-security-protocol>tls13</transport-security-p\
+rotocol>
           </transport-capability>
           <transport-capability>
             <transport-protocol>unt:udp-notif</transport-protocol>
@@ -694,7 +706,6 @@ ties"
   xmlns:sn="urn:ietf:params:xml:ns:yang:ietf-subscribed-notification\
 s"
   xmlns:unt="urn:ietf:params:xml:ns:yang:ietf-udp-notif-transport"
-  xmlns:tlscmn="urn:ietf:params:xml:ns:yang:ietf-tls-common"
   message-id="101">
   <data>
     <sysc:system-capabilities>
@@ -708,10 +719,10 @@ ilities">
 n-encoding-format>
             <notification-encoding-format>sn:encode-json</notificati\
 on-encoding-format>
-            <transport-security-protocol>tlscmn:tls12</transport-sec\
-urity-protocol>
-            <transport-security-protocol>tlscmn:tls13</transport-sec\
-urity-protocol>
+            <transport-security-protocol>tls12</transport-security-p\
+rotocol>
+            <transport-security-protocol>tls13</transport-security-p\
+rotocol>
           </transport-capability>
           <transport-capability>
             <transport-protocol>unt:udp-notif</transport-protocol>

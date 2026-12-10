@@ -81,15 +81,16 @@ Table of Contents
    5.  Implementation Status . . . . . . . . . . . . . . . . . . . .  10
      5.1.  Huawei VRP  . . . . . . . . . . . . . . . . . . . . . . .  10
      5.2.  Cisco IOS XR  . . . . . . . . . . . . . . . . . . . . . .  10
-   6.  Security Considerations . . . . . . . . . . . . . . . . . . .  10
-   7.  Contributors  . . . . . . . . . . . . . . . . . . . . . . . .  11
-   8.  Acknowledgements  . . . . . . . . . . . . . . . . . . . . . .  11
-   9.  References  . . . . . . . . . . . . . . . . . . . . . . . . .  12
-     9.1.  Normative References  . . . . . . . . . . . . . . . . . .  12
-     9.2.  Informative References  . . . . . . . . . . . . . . . . .  13
+   6.  Operational Considerations  . . . . . . . . . . . . . . . . .  10
+   7.  Security Considerations . . . . . . . . . . . . . . . . . . .  10
+   8.  Contributors  . . . . . . . . . . . . . . . . . . . . . . . .  11
+   9.  Acknowledgements  . . . . . . . . . . . . . . . . . . . . . .  11
+   10. References  . . . . . . . . . . . . . . . . . . . . . . . . .  12
+     10.1.  Normative References . . . . . . . . . . . . . . . . . .  12
+     10.2.  Informative References . . . . . . . . . . . . . . . . .  13
    Appendix A.  Usage Example of interaction with UDP-Notif and
            HTTPS-Notif for Configured Subscription . . . . . . . . .  15
-   Authors' Addresses  . . . . . . . . . . . . . . . . . . . . . . .  18
+   Authors' Addresses  . . . . . . . . . . . . . . . . . . . . . . .  17
 
 1.  Introduction
 
@@ -101,11 +102,10 @@ Table of Contents
    allowing a client to determine which YANG management features are
    supported by the server.
 
-
-
-
-
-
+   YANG Notifications, as defined in [RFC8639] and [RFC8641], allow
+   clients to establish subscriptions for receiving YANG notifications
+   from a NETCONF or RESTCONF server.  A server may support multiple
+   notification delivery protocols, encoding formats, and security
 
 
 
@@ -114,10 +114,6 @@ Wu, et al.                Expires 11 June 2027                  [Page 2]
 Internet-Draft  YANG Notification Transport Capabilities   December 2026
 
 
-   YANG Notifications, as defined in [RFC8639] and [RFC8641], allow
-   clients to establish subscriptions for receiving YANG notifications
-   from a NETCONF or RESTCONF server.  A server may support multiple
-   notification delivery protocols, encoding formats, and security
    protocols.  Knowledge of these capabilities can allow a client to
    select an appropriate notification delivery protocol and associated
    parameters when establishing a subscription.
@@ -159,6 +155,10 @@ Internet-Draft  YANG Notification Transport Capabilities   December 2026
 
    The terms "client" and "server" are used as defined in [RFC8342].
 
+   The term "transport protocol" is used as defined by the "transport"
+   identity in [RFC8639] and refers to the notification delivery
+   protocol used to deliver YANG notifications between a publisher and a
+   receiver.
 
 
 
@@ -169,11 +169,6 @@ Wu, et al.                Expires 11 June 2027                  [Page 3]
 
 Internet-Draft  YANG Notification Transport Capabilities   December 2026
 
-
-   The term "transport protocol" is used as defined by the "transport"
-   identity in [RFC8639] and refers to the notification delivery
-   protocol used to deliver YANG notifications between a publisher and a
-   receiver.
 
 2.  Capabilities for Systems and Datastore Update Notifications
 
@@ -218,6 +213,11 @@ Internet-Draft  YANG Notification Transport Capabilities   December 2026
    consequently be advertised as values of the "transport-protocol"
    leaf.
 
+   The same mechanism is used for notification encoding formats and
+   security protocols.  The "notification-encoding-format" leaf-list
+   uses identities derived from the "encoding" identity defined in
+   [RFC8639].  For example, [RFC8639] defines the "encode-xml" and
+   "encode-json" identities, while additional encodings can be defined
 
 
 
@@ -226,11 +226,6 @@ Wu, et al.                Expires 11 June 2027                  [Page 4]
 Internet-Draft  YANG Notification Transport Capabilities   December 2026
 
 
-   The same mechanism is used for notification encoding formats and
-   security protocols.  The "notification-encoding-format" leaf-list
-   uses identities derived from the "encoding" identity defined in
-   [RFC8639].  For example, [RFC8639] defines the "encode-xml" and
-   "encode-json" identities, while additional encodings can be defined
    by other YANG data models.  Similarly, security protocol versions are
    represented by identities.  This document uses the definitions from
    the module "iana-tls-profile" defined in Section 5.3 of [RFC9761].
@@ -273,6 +268,11 @@ Internet-Draft  YANG Notification Transport Capabilities   December 2026
    [I-D.ietf-netmod-yang-semver] to carry the version of each module
    revision.
 
+   Any listed security protocol version can be used with any listed
+   encoding.  Order of entries implies no preference.
+
+
+
 
 
 
@@ -281,9 +281,6 @@ Wu, et al.                Expires 11 June 2027                  [Page 5]
 
 Internet-Draft  YANG Notification Transport Capabilities   December 2026
 
-
-   Any listed security protocol version can be used with any listed
-   encoding.  Order of entries implies no preference.
 
    <CODE BEGINS> file "ietf-yp-transport-capabilities@2026-12-11.yang"
    module ietf-yp-transport-capabilities {
@@ -330,6 +327,9 @@ Internet-Draft  YANG Notification Transport Capabilities   December 2026
         Authors:  Qin Wu
                   <mailto:bill.wu@huawei.com>
                   Qiufang Ma
+                  <mailto:maqiufang1@huawei.com>
+                  Alex Huang Feng
+                  <mailto:alex.huang-feng@t-systems.com>
 
 
 
@@ -338,9 +338,6 @@ Wu, et al.                Expires 11 June 2027                  [Page 6]
 Internet-Draft  YANG Notification Transport Capabilities   December 2026
 
 
-                  <mailto:maqiufang1@huawei.com>
-                  Alex Huang Feng
-                  <mailto:alex.huang-feng@t-systems.com>
                   Thomas Graf
                   <mailto:thomas.graf@swisscom.com>";
      description
@@ -386,6 +383,9 @@ Internet-Draft  YANG Notification Transport Capabilities   December 2026
          "Base identity for YANG notifications security protocols
           other than those represented by the TLS and DTLS version
           types defined in iana-tls-profile.";
+     }
+
+     augment "/sysc:system-capabilities"
 
 
 
@@ -394,9 +394,6 @@ Wu, et al.                Expires 11 June 2027                  [Page 7]
 Internet-Draft  YANG Notification Transport Capabilities   December 2026
 
 
-     }
-
-     augment "/sysc:system-capabilities"
            + "/notc:subscription-capabilities" {
        description
          "Adds subscription-related system level capabilities.";
@@ -442,6 +439,9 @@ Internet-Draft  YANG Notification Transport Capabilities   December 2026
                type ianatp:dtls-version;
                type identityref {
                  base security-protocol;
+               }
+             }
+             description
 
 
 
@@ -450,9 +450,6 @@ Wu, et al.                Expires 11 June 2027                  [Page 8]
 Internet-Draft  YANG Notification Transport Capabilities   December 2026
 
 
-               }
-             }
-             description
                "Indicates the supported YANG notifications security
                 protocol versions. TLS and DTLS versions are represented
                 using the types defined in the iana-tls-profile module.
@@ -501,6 +498,9 @@ Internet-Draft  YANG Notification Transport Capabilities   December 2026
 
 
 
+
+
+
 Wu, et al.                Expires 11 June 2027                  [Page 9]
 
 Internet-Draft  YANG Notification Transport Capabilities   December 2026
@@ -527,7 +527,16 @@ Internet-Draft  YANG Notification Transport Capabilities   December 2026
    Cisco implemented this document for a YANG Push publisher in their
    IOS XR platform.
 
-6.  Security Considerations
+6.  Operational Considerations
+
+   Implementations using CBOR to encode the 'transport-security-
+   protocol' leaf-list need to use CBOR tag 44 with the enumeration
+   names rather than their assigned integer values, as specified in
+   Section 6.12 of [RFC9254].  This avoids ambiguity arising from
+   overlapping integer values in the 'tls-version' and 'dtls-version'
+   types defined in the 'iana-tls-profile' module.
+
+7.  Security Considerations
 
    This section is modeled after the template described in Section 3.7.1
    of [RFC9907].
@@ -548,15 +557,6 @@ Internet-Draft  YANG Notification Transport Capabilities   December 2026
 
 
 
-
-
-
-
-
-
-
-
-
 Wu, et al.                Expires 11 June 2027                 [Page 10]
 
 Internet-Draft  YANG Notification Transport Capabilities   December 2026
@@ -573,7 +573,7 @@ Internet-Draft  YANG Notification Transport Capabilities   December 2026
    NACM.  This module inherits all the security considerations of
    [RFC9196].
 
-7.  Contributors
+8.  Contributors
 
    Ran Tao
    Huawei
@@ -603,7 +603,7 @@ Internet-Draft  YANG Notification Transport Capabilities   December 2026
    China
    Email: wangw36@chinatelecom.cn
 
-8.  Acknowledgements
+9.  Acknowledgements
 
    The authors would like to thank Mohamed Boucadair, Kent Watsen, Jan
    Lindblad, Reshad Rahman, Xiao Min, Per Andersson, Rob Wilton, Paul
@@ -618,9 +618,9 @@ Wu, et al.                Expires 11 June 2027                 [Page 11]
 Internet-Draft  YANG Notification Transport Capabilities   December 2026
 
 
-9.  References
+10.  References
 
-9.1.  Normative References
+10.1.  Normative References
 
    [I-D.ietf-netmod-yang-semver]
               Clarke, J., Wilton, R., Rahman, R., Lengyel, B., Sterne,
@@ -699,7 +699,7 @@ Internet-Draft  YANG Notification Transport Capabilities   December 2026
               DOI 10.17487/RFC9761, April 2025,
               <https://www.rfc-editor.org/info/rfc9761>.
 
-9.2.  Informative References
+10.2.  Informative References
 
    [I-D.ietf-netconf-https-notif]
               Jethanandani, M. and K. Watsen, "An HTTPS-based Transport
@@ -810,7 +810,6 @@ Appendix A.  Usage Example of interaction with UDP-Notif and HTTPS-Notif
      xmlns:hnt="urn:ietf:params:xml:ns:yang:ietf-https-notif-transport"
      xmlns:sn="urn:ietf:params:xml:ns:yang:ietf-subscribed-notification\
    s"
-     xmlns:tlscmn="urn:ietf:params:xml:ns:yang:ietf-tls-common"
      xmlns:unt="urn:ietf:params:xml:ns:yang:ietf-udp-notif-transport">
      <name>acme-router-notification-capabilities</name>
      <content-schema>
@@ -834,6 +833,7 @@ Appendix A.  Usage Example of interaction with UDP-Notif and HTTPS-Notif
                <transport-protocol>hnt:https</transport-protocol>
                <notification-encoding-format>sn:encode-xml</notificatio\
    n-encoding-format>
+               <notification-encoding-format>sn:encode-json</notificati\
 
 
 
@@ -842,12 +842,11 @@ Wu, et al.                Expires 11 June 2027                 [Page 15]
 Internet-Draft  YANG Notification Transport Capabilities   December 2026
 
 
-               <notification-encoding-format>sn:encode-json</notificati\
    on-encoding-format>
-               <transport-security-protocol>tlscmn:tls12</transport-sec\
-   urity-protocol>
-               <transport-security-protocol>tlscmn:tls13</transport-sec\
-   urity-protocol>
+               <transport-security-protocol>tls12</transport-security-p\
+   rotocol>
+               <transport-security-protocol>tls13</transport-security-p\
+   rotocol>
              </transport-capability>
              <transport-capability>
                <transport-protocol>unt:udp-notif</transport-protocol>
@@ -889,7 +888,8 @@ Internet-Draft  YANG Notification Transport Capabilities   December 2026
      </get>
    </rpc>
 
-
+   The server returns server data export capability using <rpc-reply> as
+   follows:
 
 
 
@@ -897,9 +897,6 @@ Wu, et al.                Expires 11 June 2027                 [Page 16]
 
 Internet-Draft  YANG Notification Transport Capabilities   December 2026
 
-
-   The server returns server data export capability using <rpc-reply> as
-   follows:
 
    =============== NOTE: '\' line wrapping per RFC 8792 ================
 
@@ -911,7 +908,6 @@ Internet-Draft  YANG Notification Transport Capabilities   December 2026
      xmlns:sn="urn:ietf:params:xml:ns:yang:ietf-subscribed-notification\
    s"
      xmlns:unt="urn:ietf:params:xml:ns:yang:ietf-udp-notif-transport"
-     xmlns:tlscmn="urn:ietf:params:xml:ns:yang:ietf-tls-common"
      message-id="101">
      <data>
        <sysc:system-capabilities>
@@ -925,10 +921,10 @@ Internet-Draft  YANG Notification Transport Capabilities   December 2026
    n-encoding-format>
                <notification-encoding-format>sn:encode-json</notificati\
    on-encoding-format>
-               <transport-security-protocol>tlscmn:tls12</transport-sec\
-   urity-protocol>
-               <transport-security-protocol>tlscmn:tls13</transport-sec\
-   urity-protocol>
+               <transport-security-protocol>tls12</transport-security-p\
+   rotocol>
+               <transport-security-protocol>tls13</transport-security-p\
+   rotocol>
              </transport-capability>
              <transport-capability>
                <transport-protocol>unt:udp-notif</transport-protocol>
@@ -947,14 +943,16 @@ Internet-Draft  YANG Notification Transport Capabilities   December 2026
      </data>
    </rpc-reply>
 
+Authors' Addresses
+
+
+
 
 
 Wu, et al.                Expires 11 June 2027                 [Page 17]
 
 Internet-Draft  YANG Notification Transport Capabilities   December 2026
 
-
-Authors' Addresses
 
    Qin Wu
    Huawei
@@ -987,6 +985,8 @@ Authors' Addresses
    CH-8045 Zurich
    Switzerland
    Email: thomas.graf@swisscom.com
+
+
 
 
 
