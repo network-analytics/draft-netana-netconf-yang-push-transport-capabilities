@@ -10,7 +10,7 @@
   <content-schema>
     <module>ietf-system-capabilities@2022-02-17</module>
     <module>ietf-notification-capabilities@2022-02-17</module>
-    <module>ietf-yp-transport-capabilities@2026-12-06</module>
+    <module>ietf-yp-transport-capabilities@2026-12-21</module>
     <module>ietf-https-notif-transport@2026-06-30</module>
     <module>ietf-udp-notif-transport@2026-11-17</module>
     <module>ietf-subscribed-notifications@2019-09-09</module>
