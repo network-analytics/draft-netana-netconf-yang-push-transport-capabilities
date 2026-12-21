@@ -77,7 +77,7 @@ module ietf-yp-transport-capabilities {
 
   // RFC Ed.: update the ysv:version to "1.0.0" at publication
   // and remove this note.
-  revision 2026-12-11 {
+  revision 2026-12-21 {
     ysv:version "0.1.0";
     description
       "Initial revision.";
@@ -107,7 +107,7 @@ module ietf-yp-transport-capabilities {
            for Subscribed Notifications and YANG-Push. Defines the
            supported transports, security protocols and supported
            notification encodings.
-           
+
            Any listed security protocol version can be used with any
            listed encoding format. Order of entries implies no
            preference.";
