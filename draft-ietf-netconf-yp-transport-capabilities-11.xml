@@ -576,6 +576,7 @@ Email: wangw36@chinatelecom.cn</artwork>
       <xi:include href="https://xml.resource.org/public/rfc/bibxml/reference.RFC.8639.xml"/>
       <xi:include href="https://xml.resource.org/public/rfc/bibxml/reference.RFC.8641.xml"/>
       <xi:include href="https://xml.resource.org/public/rfc/bibxml/reference.RFC.9147.xml"/>
+      <xi:include href="https://xml.resource.org/public/rfc/bibxml/reference.RFC.9195.xml"/>
       <xi:include href="https://xml.resource.org/public/rfc/bibxml/reference.RFC.9196.xml"/>
       <xi:include href="https://xml.resource.org/public/rfc/bibxml/reference.RFC.9761.xml"/>
       <xi:include href="https://bib.ietf.org/public/rfc/bibxml-ids/reference.I-D.ietf-netmod-yang-semver.xml"/>
@@ -603,7 +604,7 @@ Email: wangw36@chinatelecom.cn</artwork>
 
     <section
       title="Usage Example of interaction with UDP-Notif and HTTPS-Notif for Configured Subscription">
-      <t>The following instance-data example describes the notification
+      <t>The following instance-data <xref target="RFC9195"/> example describes the notification
         transport capabilities of a hypothetical "acme-router". The following examples
         use the line-folding strategy defined in <xref target="RFC8792"/>.</t>
 
