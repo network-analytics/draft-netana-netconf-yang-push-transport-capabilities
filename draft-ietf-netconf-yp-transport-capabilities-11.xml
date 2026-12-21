@@ -121,7 +121,9 @@
   </front>
 
   <middle>
-    <section anchor="intro" title="Introduction">
+    <section anchor="intro">
+      <name>Introduction</name>
+
       <t>The "ietf-system-capabilities" YANG data model defined in <xref target="RFC9196"/>
         allows a NETCONF or RESTCONF client to discover capabilities supported
         by a NETCONF or RESTCONF server, including basic system capabilities and YANG-Push related
@@ -154,7 +156,9 @@
         YANG notifications. The capabilities can be provided at implementation time using the YANG
         instance data file format or discovered at runtime through a YANG management protocol.</t>
 
-      <section title="Terminology">
+      <section>
+        <name>Terminology</name>
+
         <t>The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD
           NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be
           interpreted as described in BCP 14 <xref target="RFC2119" /> <xref target="RFC8174" />
@@ -172,8 +176,9 @@
       </section>
     </section>
 
-    <section title="Capabilities for Systems and Datastore Update
-    Notifications">
+    <section>
+      <name>Capabilities for Systems and Datastore Update Notifications</name>
+
       <t><xref section="3.1"
           sectionFormat="of" target="RFC8641" /> lists the NETCONF/RESTCONF server capabilities
         related to YANG-Push that are supported in the YANG data model "ietf-notification-capabilities".</t>
@@ -237,7 +242,8 @@
         the notification transport capabilities of the network device before
         establishing the notification subscription.</t>
 
-      <section title="Tree Diagram">
+      <section>
+        <name>Tree Diagram</name>
         <t>The following tree diagram <xref target="RFC8340"/> provides an overview of the data
           model.</t>
 
@@ -254,7 +260,8 @@ module: ietf-yp-transport-capabilities
       </section>
     </section>
 
-    <section title="YANG Module">
+    <section>
+      <name>YANG Module</name>
 
       <t>The "ietf-yp-transport-capabilities" module augments the modules defined in <xref target="RFC9196"/>, and
          uses identities from <xref target="RFC8639"/>. It also imports the
@@ -437,8 +444,10 @@ module ietf-yp-transport-capabilities {
 ]]></sourcecode>
     </section>
 
-    <section title="IANA Considerations">
-      <section anchor="xml" title="Updates to the IETF XML Registry">
+    <section>
+      <name>IANA Considerations</name>
+      <section anchor="xml">
+        <name>Updates to the IETF XML Registry</name>
         <t>IANA is requested to register the following URI in the "ns"
           registry within the "IETF XML Registry" group <xref target="RFC3688"/>:</t>
 
@@ -451,8 +460,8 @@ Reference: RFC XXXX (RFC Ed.: replace XXXX with actual RFC number
 
       </section>
 
-      <section anchor="module"
-        title="Updates to the YANG Module Names Registry">
+      <section anchor="module">
+        <name>Updates to the YANG Module Names Registry</name>
         <t>IANA is requested to register the following YANG module in the "YANG
           Module Names" registry <xref target="RFC6020"/> within the "YANG Parameters"
           registry group.</t>
@@ -467,22 +476,26 @@ Reference: RFC XXXX (RFC Ed.: replace XXXX with actual RFC number
       </section>
     </section>
 
-    <section anchor="Implementation" title="Implementation Status">
+    <section anchor="Implementation">
+      <name>Implementation Status</name>
       <t>Note to the RFC-Editor: Please remove this section before
         publishing.</t>
 
-      <section anchor="Huawei" title="Huawei VRP">
+      <section anchor="Huawei">
+        <name>Huawei VRP</name>
         <t>Huawei implemented this document for a YANG Push publisher in
           their VRP platform.</t>
       </section>
 
-      <section anchor="Cisco" title="Cisco IOS XR">
+      <section anchor="Cisco">
+        <name>Cisco IOS XR</name>
         <t>Cisco implemented this document for a YANG Push publisher in
           their IOS XR platform.</t>
       </section>
     </section>
 
-    <section anchor="operational-cons" title="Operational Considerations">
+    <section anchor="operational-cons">
+      <name>Operational Considerations</name>
       <t>
         Implementations using CBOR to encode the
         'transport-security-protocol' leaf-list need to use CBOR
@@ -495,7 +508,8 @@ Reference: RFC XXXX (RFC Ed.: replace XXXX with actual RFC number
       </t>
     </section>
 
-    <section anchor="security" title="Security Considerations">
+    <section anchor="security">
+      <name>Security Considerations</name>
       <t>This section is modeled after the template described in <xref section="3.7.1" target="RFC9907"/>.</t>
 
       <t>The "ietf-yp-transport-capabilities" YANG module defines a data model that is
@@ -505,7 +519,7 @@ Reference: RFC XXXX (RFC Ed.: replace XXXX with actual RFC number
         (1) have to use a secure transport layer (e.g., Secure Shell (SSH)
         <xref target="RFC4253"/>, TLS <xref target="RFC9846"/>, and QUIC <xref
         target="RFC9000"/>) and (2) have to use mutual authentication (e.g., for SSH,
-				the SSH Authentication Protocol <xref target="RFC4252"/>).</t>
+        the SSH Authentication Protocol <xref target="RFC4252"/>).</t>
 
       <t>The Network Configuration Access Control Model (NACM) <xref
         target="RFC8341" /> provides the means to restrict access for particular NETCONF or
@@ -522,7 +536,8 @@ Reference: RFC XXXX (RFC Ed.: replace XXXX with actual RFC number
         security considerations of <xref target="RFC9196"/>.</t>
     </section>
 
-    <section title="Contributors">
+    <section>
+      <name>Contributors</name>
       <figure>
         <artwork>Ran Tao
 Huawei
@@ -554,17 +569,19 @@ Email: wangw36@chinatelecom.cn</artwork>
       </figure>
     </section>
 
-    <section anchor="Acknowledgements" title="Acknowledgements">
+    <section anchor="Acknowledgements">
+      <name>Acknowledgements</name>
       <t>The authors would like to thank Mohamed Boucadair,
         Kent Watsen, Jan Lindblad, Reshad Rahman, Xiao Min, Per
-				Andersson, Rob Wilton, Paul Aitken, Christian Huitema, David
-				Black and Mahesh Jethanandani for their review and valuable
+        Andersson, Rob Wilton, Paul Aitken, Christian Huitema, David
+        Black and Mahesh Jethanandani for their review and valuable
         comments.</t>
     </section>
   </middle>
 
   <back>
-    <references title="Normative References">
+    <references>
+      <name>Normative References</name>
       <xi:include href="https://xml.resource.org/public/rfc/bibxml/reference.RFC.2119.xml"/>
       <xi:include href="https://xml.resource.org/public/rfc/bibxml/reference.RFC.3688.xml"/>
       <xi:include href="https://xml.resource.org/public/rfc/bibxml/reference.RFC.6020.xml"/>
@@ -582,8 +599,8 @@ Email: wangw36@chinatelecom.cn</artwork>
       <xi:include href="https://bib.ietf.org/public/rfc/bibxml-ids/reference.I-D.ietf-netmod-yang-semver.xml"/>
     </references>
     
-    <references title="Informative References">
-      
+    <references>
+      <name>Informative References</name>
       <xi:include href="https://xml.resource.org/public/rfc/bibxml/reference.RFC.4252.xml"/>
       <xi:include href="https://xml.resource.org/public/rfc/bibxml/reference.RFC.4253.xml"/>
       <xi:include href="https://xml.resource.org/public/rfc/bibxml/reference.RFC.5246.xml"/>
@@ -602,8 +619,8 @@ Email: wangw36@chinatelecom.cn</artwork>
         href="https://bib.ietf.org/public/rfc/bibxml-ids/reference.I-D.ietf-netconf-https-notif.xml"/>
     </references>
 
-    <section
-      title="Usage Example of interaction with UDP-Notif and HTTPS-Notif for Configured Subscription">
+    <section>
+      <name>Usage Example of interaction with UDP-Notif and HTTPS-Notif for Configured Subscription</name>
       <t>The following instance-data <xref target="RFC9195"/> example describes the notification
         transport capabilities of a hypothetical "acme-router". The following examples
         use the line-folding strategy defined in <xref target="RFC8792"/>.</t>
