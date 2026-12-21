@@ -85,8 +85,8 @@ Table of Contents
    7.  Security Considerations . . . . . . . . . . . . . . . . . . .  10
    8.  Contributors  . . . . . . . . . . . . . . . . . . . . . . . .  11
    9.  Acknowledgements  . . . . . . . . . . . . . . . . . . . . . .  11
-   10. References  . . . . . . . . . . . . . . . . . . . . . . . . .  12
-     10.1.  Normative References . . . . . . . . . . . . . . . . . .  12
+   10. References  . . . . . . . . . . . . . . . . . . . . . . . . .  11
+     10.1.  Normative References . . . . . . . . . . . . . . . . . .  11
      10.2.  Informative References . . . . . . . . . . . . . . . . .  13
    Appendix A.  Usage Example of interaction with UDP-Notif and
            HTTPS-Notif for Configured Subscription . . . . . . . . .  15
@@ -268,12 +268,12 @@ Internet-Draft  YANG Notification Transport Capabilities   December 2026
    [I-D.ietf-netmod-yang-semver] to carry the version of each module
    revision.
 
-   Any listed security protocol version can be used with any listed
-   encoding.  Order of entries implies no preference.
-
-
-
-
+   <CODE BEGINS> file "ietf-yp-transport-capabilities@2026-12-11.yang"
+   module ietf-yp-transport-capabilities {
+     yang-version 1.1;
+     namespace
+       "urn:ietf:params:xml:ns:yang:ietf-yp-transport-capabilities";
+     prefix yptc;
 
 
 
@@ -281,13 +281,6 @@ Wu, et al.                Expires 11 June 2027                  [Page 5]
 
 Internet-Draft  YANG Notification Transport Capabilities   December 2026
 
-
-   <CODE BEGINS> file "ietf-yp-transport-capabilities@2026-12-11.yang"
-   module ietf-yp-transport-capabilities {
-     yang-version 1.1;
-     namespace
-       "urn:ietf:params:xml:ns:yang:ietf-yp-transport-capabilities";
-     prefix yptc;
 
      import ietf-subscribed-notifications {
        prefix sn;
@@ -330,6 +323,13 @@ Internet-Draft  YANG Notification Transport Capabilities   December 2026
                   <mailto:maqiufang1@huawei.com>
                   Alex Huang Feng
                   <mailto:alex.huang-feng@t-systems.com>
+                  Thomas Graf
+                  <mailto:thomas.graf@swisscom.com>";
+     description
+       "This module defines an extension to YANG-Push
+        Notification Capabilities model that provides additional
+        transport specific capabilities for YANG notifications.
+
 
 
 
@@ -337,13 +337,6 @@ Wu, et al.                Expires 11 June 2027                  [Page 6]
 
 Internet-Draft  YANG Notification Transport Capabilities   December 2026
 
-
-                  Thomas Graf
-                  <mailto:thomas.graf@swisscom.com>";
-     description
-       "This module defines an extension to YANG-Push
-        Notification Capabilities model that provides additional
-        transport specific capabilities for YANG notifications.
 
         The key words 'MUST', 'MUST NOT', 'REQUIRED', 'SHALL', 'SHALL
         NOT', 'SHOULD', 'SHOULD NOT', 'RECOMMENDED', 'NOT RECOMMENDED',
@@ -386,6 +379,13 @@ Internet-Draft  YANG Notification Transport Capabilities   December 2026
      }
 
      augment "/sysc:system-capabilities"
+           + "/notc:subscription-capabilities" {
+       description
+         "Adds subscription-related system level capabilities.";
+       container transport-capabilities {
+         description
+           "Specifies capabilities related to YANG notification
+            transports.";
 
 
 
@@ -394,13 +394,6 @@ Wu, et al.                Expires 11 June 2027                  [Page 7]
 Internet-Draft  YANG Notification Transport Capabilities   December 2026
 
 
-           + "/notc:subscription-capabilities" {
-       description
-         "Adds subscription-related system level capabilities.";
-       container transport-capabilities {
-         description
-           "Specifies capabilities related to YANG notification
-            transports.";
          list transport-capability {
            key "transport-protocol";
            description
@@ -442,6 +435,13 @@ Internet-Draft  YANG Notification Transport Capabilities   December 2026
                }
              }
              description
+               "Indicates the supported YANG notifications security
+                protocol versions. TLS and DTLS versions are represented
+                using the types defined in the iana-tls-profile module.
+                Other security protocols are represented by identities
+                derived from the 'security-protocol' identity. Order
+                of entries implies no preference.";
+           }
 
 
 
@@ -450,13 +450,6 @@ Wu, et al.                Expires 11 June 2027                  [Page 8]
 Internet-Draft  YANG Notification Transport Capabilities   December 2026
 
 
-               "Indicates the supported YANG notifications security
-                protocol versions. TLS and DTLS versions are represented
-                using the types defined in the iana-tls-profile module.
-                Other security protocols are represented by identities
-                derived from the 'security-protocol' identity. Order
-                of entries implies no preference.";
-           }
            leaf-list notification-encoding-format {
              type identityref {
                base sn:encoding;
@@ -496,6 +489,13 @@ Internet-Draft  YANG Notification Transport Capabilities   December 2026
    Module Names" registry [RFC6020] within the "YANG Parameters"
    registry group.
 
+   Name: ietf-yp-transport-capabilities
+   Maintained by IANA?: N
+   Namespace: urn:ietf:params:xml:ns:yang:ietf-yp-transport-capabilities
+   Prefix: yptc
+   Reference: RFC XXXX (RFC Ed.: replace XXXX with actual RFC number
+     and remove this note.)
+
 
 
 
@@ -505,13 +505,6 @@ Wu, et al.                Expires 11 June 2027                  [Page 9]
 
 Internet-Draft  YANG Notification Transport Capabilities   December 2026
 
-
-   Name: ietf-yp-transport-capabilities
-   Maintained by IANA?: N
-   Namespace: urn:ietf:params:xml:ns:yang:ietf-yp-transport-capabilities
-   Prefix: yptc
-   Reference: RFC XXXX (RFC Ed.: replace XXXX with actual RFC number
-     and remove this note.)
 
 5.  Implementation Status
 
@@ -555,6 +548,13 @@ Internet-Draft  YANG Notification Transport Capabilities   December 2026
    RESTCONF users to a preconfigured subset of all available NETCONF or
    RESTCONF protocol operations and content.
 
+   All protocol-accessible data nodes are read-only and cannot be
+   modified.  However, the 'transport-security-protocol' leaf-list
+   exposes the security protocol versions supported by the server.  This
+   information can reveal aspects of the server's security posture,
+   including support for obsolete or deprecated protocol versions, and
+   may facilitate enumeration of the server's security capabilities.
+
 
 
 Wu, et al.                Expires 11 June 2027                 [Page 10]
@@ -562,12 +562,6 @@ Wu, et al.                Expires 11 June 2027                 [Page 10]
 Internet-Draft  YANG Notification Transport Capabilities   December 2026
 
 
-   All protocol-accessible data nodes are read-only and cannot be
-   modified.  However, the 'transport-security-protocol' leaf-list
-   exposes the security protocol versions supported by the server.  This
-   information can reveal aspects of the server's security posture,
-   including support for obsolete or deprecated protocol versions, and
-   may facilitate enumeration of the server's security capabilities.
    Access to this information SHOULD therefore be restricted to
    authorized users using appropriate access control mechanisms, such as
    NACM.  This module inherits all the security considerations of
@@ -610,6 +604,12 @@ Internet-Draft  YANG Notification Transport Capabilities   December 2026
    Aitken, Christian Huitema, David Black and Mahesh Jethanandani for
    their review and valuable comments.
 
+10.  References
+
+10.1.  Normative References
+
+
+
 
 
 
@@ -617,10 +617,6 @@ Wu, et al.                Expires 11 June 2027                 [Page 11]
 
 Internet-Draft  YANG Notification Transport Capabilities   December 2026
 
-
-10.  References
-
-10.1.  Normative References
 
    [I-D.ietf-netmod-yang-semver]
               Clarke, J., Wilton, R., Rahman, R., Lengyel, B., Sterne,
@@ -666,6 +662,10 @@ Internet-Draft  YANG Notification Transport Capabilities   December 2026
               (NMDA)", RFC 8342, DOI 10.17487/RFC8342, March 2018,
               <https://www.rfc-editor.org/info/rfc8342>.
 
+   [RFC8639]  Voit, E., Clemm, A., Gonzalez Prieto, A., Nilsen-Nygaard,
+              E., and A. Tripathy, "Subscription to YANG Notifications",
+              RFC 8639, DOI 10.17487/RFC8639, September 2019,
+              <https://www.rfc-editor.org/info/rfc8639>.
 
 
 
@@ -673,11 +673,6 @@ Wu, et al.                Expires 11 June 2027                 [Page 12]
 
 Internet-Draft  YANG Notification Transport Capabilities   December 2026
 
-
-   [RFC8639]  Voit, E., Clemm, A., Gonzalez Prieto, A., Nilsen-Nygaard,
-              E., and A. Tripathy, "Subscription to YANG Notifications",
-              RFC 8639, DOI 10.17487/RFC8639, September 2019,
-              <https://www.rfc-editor.org/info/rfc8639>.
 
    [RFC8641]  Clemm, A. and E. Voit, "Subscription to YANG Notifications
               for Datastore Updates", RFC 8641, DOI 10.17487/RFC8641,
@@ -720,6 +715,11 @@ Internet-Draft  YANG Notification Transport Capabilities   December 2026
               Authentication Protocol", RFC 4252, DOI 10.17487/RFC4252,
               January 2006, <https://www.rfc-editor.org/info/rfc4252>.
 
+   [RFC4253]  Ylonen, T. and C. Lonvick, Ed., "The Secure Shell (SSH)
+              Transport Layer Protocol", RFC 4253, DOI 10.17487/RFC4253,
+              January 2006, <https://www.rfc-editor.org/info/rfc4253>.
+
+
 
 
 
@@ -729,10 +729,6 @@ Wu, et al.                Expires 11 June 2027                 [Page 13]
 
 Internet-Draft  YANG Notification Transport Capabilities   December 2026
 
-
-   [RFC4253]  Ylonen, T. and C. Lonvick, Ed., "The Secure Shell (SSH)
-              Transport Layer Protocol", RFC 4253, DOI 10.17487/RFC4253,
-              January 2006, <https://www.rfc-editor.org/info/rfc4253>.
 
    [RFC5246]  Dierks, T. and E. Rescorla, "The Transport Layer Security
               (TLS) Protocol Version 1.2", RFC 5246,
@@ -776,6 +772,10 @@ Internet-Draft  YANG Notification Transport Capabilities   December 2026
               Version 1.3", RFC 9846, DOI 10.17487/RFC9846, July 2026,
               <https://www.rfc-editor.org/info/rfc9846>.
 
+   [RFC9907]  Bierman, A., Boucadair, M., Ed., and Q. Wu, "Guidelines
+              for Authors and Reviewers of Documents Containing YANG
+              Data Models", BCP 216, RFC 9907, DOI 10.17487/RFC9907,
+              March 2026, <https://www.rfc-editor.org/info/rfc9907>.
 
 
 
@@ -785,11 +785,6 @@ Wu, et al.                Expires 11 June 2027                 [Page 14]
 
 Internet-Draft  YANG Notification Transport Capabilities   December 2026
 
-
-   [RFC9907]  Bierman, A., Boucadair, M., Ed., and Q. Wu, "Guidelines
-              for Authors and Reviewers of Documents Containing YANG
-              Data Models", BCP 216, RFC 9907, DOI 10.17487/RFC9907,
-              March 2026, <https://www.rfc-editor.org/info/rfc9907>.
 
 Appendix A.  Usage Example of interaction with UDP-Notif and HTTPS-Notif
              for Configured Subscription
@@ -834,6 +829,11 @@ Appendix A.  Usage Example of interaction with UDP-Notif and HTTPS-Notif
                <notification-encoding-format>sn:encode-xml</notificatio\
    n-encoding-format>
                <notification-encoding-format>sn:encode-json</notificati\
+   on-encoding-format>
+               <transport-security-protocol>tls12</transport-security-p\
+   rotocol>
+               <transport-security-protocol>tls13</transport-security-p\
+   rotocol>
 
 
 
@@ -842,11 +842,6 @@ Wu, et al.                Expires 11 June 2027                 [Page 15]
 Internet-Draft  YANG Notification Transport Capabilities   December 2026
 
 
-   on-encoding-format>
-               <transport-security-protocol>tls12</transport-security-p\
-   rotocol>
-               <transport-security-protocol>tls13</transport-security-p\
-   rotocol>
              </transport-capability>
              <transport-capability>
                <transport-protocol>unt:udp-notif</transport-protocol>
@@ -890,6 +885,11 @@ Internet-Draft  YANG Notification Transport Capabilities   December 2026
 
    The server returns server data export capability using <rpc-reply> as
    follows:
+
+
+
+
+
 
 
 

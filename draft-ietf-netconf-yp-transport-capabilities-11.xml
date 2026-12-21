@@ -261,8 +261,8 @@ module: ietf-yp-transport-capabilities
          "ietf-yang-semver" module of <xref target="I-D.ietf-netmod-yang-semver"/> to carry the version of each
          module revision.</t>
 
-      <t>Any listed security protocol version can be used with any
-         listed encoding. Order of entries implies no preference.</t>
+      <!-- <t>Any listed security protocol version can be used with any
+         listed encoding. Order of entries implies no preference.</t> -->
 
       <sourcecode type="yang" markers="true"
         name="ietf-yp-transport-capabilities@2026-12-11.yang"><![CDATA[
