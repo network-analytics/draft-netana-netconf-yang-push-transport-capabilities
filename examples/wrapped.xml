@@ -9,7 +9,6 @@ ties"
   xmlns:hnt="urn:ietf:params:xml:ns:yang:ietf-https-notif-transport"
   xmlns:sn="urn:ietf:params:xml:ns:yang:ietf-subscribed-notification\
 s"
-  xmlns:tlscmn="urn:ietf:params:xml:ns:yang:ietf-tls-common"
   xmlns:unt="urn:ietf:params:xml:ns:yang:ietf-udp-notif-transport">
   <name>acme-router-notification-capabilities</name>
   <content-schema>
@@ -19,7 +18,7 @@ s"
     <module>ietf-https-notif-transport@2026-06-30</module>
     <module>ietf-udp-notif-transport@2026-11-17</module>
     <module>ietf-subscribed-notifications@2019-09-09</module>
-    <module>ietf-tls-common@2024-10-10</module>
+    <module>iana-tls-profile@2025-04-18</module>
   </content-schema>
   <!-- revision date, contact, etc. -->
   <description>Server Capability Discovery</description>
@@ -35,10 +34,10 @@ ilities">
 n-encoding-format>
             <notification-encoding-format>sn:encode-json</notificati\
 on-encoding-format>
-            <transport-security-protocol>tlscmn:tls12</transport-sec\
-urity-protocol>
-            <transport-security-protocol>tlscmn:tls13</transport-sec\
-urity-protocol>
+            <transport-security-protocol>tls12</transport-security-p\
+rotocol>
+            <transport-security-protocol>tls13</transport-security-p\
+rotocol>
           </transport-capability>
           <transport-capability>
             <transport-protocol>unt:udp-notif</transport-protocol>
