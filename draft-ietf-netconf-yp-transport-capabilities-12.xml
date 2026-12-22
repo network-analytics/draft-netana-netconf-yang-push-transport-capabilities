@@ -156,6 +156,11 @@
         YANG notifications. The capabilities can be provided at implementation time using the YANG
         instance data file format or discovered at runtime through a YANG management protocol.</t>
 
+      <t>
+          Note to to the RFC Ed.: replace XXXX with the RFC number assigned to this document and YYYY
+          to the RFC number assigned to I-D.ietf-netmod-yang-semver. Also, remove this note.
+      </t>
+
       <section>
         <name>Terminology</name>
 
@@ -271,7 +276,8 @@ module: ietf-yp-transport-capabilities
       <name>YANG Module</name>
 
       <t>The "ietf-yp-transport-capabilities" module augments the modules defined in <xref target="RFC9196"/>, and
-         uses identities from <xref target="RFC8639"/>. It also imports the
+         uses identities from <xref target="RFC8639"/>. The module imports the IANA-maintained module "iana-tls-profile" 
+          <xref target="IANA-TLS-PROFILE"/>. It also imports the
          "ietf-yang-semver" module of <xref target="I-D.ietf-netmod-yang-semver"/> to carry the version of each
          module revision.</t>
 
@@ -295,13 +301,15 @@ module ietf-yp-transport-capabilities {
     prefix sysc;
     reference
       "RFC 9196: YANG Modules Describing Capabilities for
-       Systems and Datastore Update Notifications, Section 4";
+                 Systems and Datastore Update Notifications,
+                 Section 4";
   }
   import ietf-notification-capabilities {
     prefix notc;
     reference
       "RFC 9196: YANG Modules Describing Capabilities for
-       Systems and Datastore Update Notifications, Section 5";
+                 Systems and Datastore Update Notifications,
+                 Section 5";
   }
   import iana-tls-profile {
     prefix ianatp;
@@ -311,13 +319,13 @@ module ietf-yp-transport-capabilities {
   import ietf-yang-semver {
     prefix ysv;
     reference
-      "I-D.ietf-netmod-yang-semver: YANG Semantic Versioning";
+      "RFC YYYY: YANG Semantic Versioning";
   }
 
   organization
     "IETF NETCONF (Network Configuration) Working Group";
   contact
-    "WG Web:   <https://datatracker.ietf.org/group/netconf/>
+    "WG Web:   https://datatracker.ietf.org/group/netconf/
      WG List:  <mailto:netconf@ietf.org>
 
      Authors:  Qin Wu
@@ -388,9 +396,9 @@ module ietf-yp-transport-capabilities {
            preference.";
         reference
           "RFC 8639: Subscription to YANG Notifications
-            (Subscribed Notifications)
+                     (Subscribed Notifications)
            RFC 8641: Subscription to YANG Notifications for
-            Datastore Updates (YANG-Push)";
+                     Datastore Updates (YANG-Push)";
         leaf transport-protocol {
           type identityref {
             base sn:transport;
@@ -403,9 +411,9 @@ module ietf-yp-transport-capabilities {
              Subscribed Notifications.";
           reference
           "RFC 8639: Subscription to YANG Notifications
-            (Subscribed Notifications)
+                     (Subscribed Notifications)
            RFC 8641: Subscription to YANG Notifications for
-            Datastore Updates (YANG-Push)";
+                     Datastore Updates (YANG-Push)";
         }
         leaf-list transport-security-protocol {
           type union {
@@ -435,7 +443,7 @@ module ietf-yp-transport-capabilities {
              entries implies no preference.";
           reference
             "RFC 8639: Subscription to YANG Notifications
-              (Subscribed Notifications)";
+                       (Subscribed Notifications)";
         }
       }
     }
@@ -455,8 +463,7 @@ module ietf-yp-transport-capabilities {
 URI: urn:ietf:params:xml:ns:yang:ietf-yp-transport-capabilities
 Registrant Contact: The IESG.
 XML: N/A; the requested URI is an XML namespace.
-Reference: RFC XXXX (RFC Ed.: replace XXXX with actual RFC number
-  and remove this note.)]]></artwork>
+Reference: RFC XXXX]></artwork>
 
       </section>
 
@@ -471,8 +478,7 @@ Name: ietf-yp-transport-capabilities
 Maintained by IANA?: N
 Namespace: urn:ietf:params:xml:ns:yang:ietf-yp-transport-capabilities
 Prefix: yptc
-Reference: RFC XXXX (RFC Ed.: replace XXXX with actual RFC number
-  and remove this note.)]]></artwork>
+Reference: RFC XXXX]]></artwork>
       </section>
     </section>
 
@@ -693,7 +699,7 @@ protocol>
 </instance-data-set>
 ]]></sourcecode>
 
-      <t>In addition, the client could also query notification transport
+      <t>The client could also query notification transport
         capabilities from the NETCONF or RESTCONF server.
         For example, the client sends &lt;get&gt;
         request message to the server to query from the server.</t>
