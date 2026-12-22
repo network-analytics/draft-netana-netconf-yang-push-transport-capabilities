@@ -1,0 +1,161 @@
+module ietf-yp-transport-capabilities {
+  yang-version 1.1;
+  namespace
+    "urn:ietf:params:xml:ns:yang:ietf-yp-transport-capabilities";
+  prefix yptc;
+
+  import ietf-subscribed-notifications {
+    prefix sn;
+    reference
+      "RFC 8639: Subscription to YANG Notifications";
+  }
+  import ietf-system-capabilities {
+    prefix sysc;
+    reference
+      "RFC 9196: YANG Modules Describing Capabilities for
+       Systems and Datastore Update Notifications, Section 4";
+  }
+  import ietf-notification-capabilities {
+    prefix notc;
+    reference
+      "RFC 9196: YANG Modules Describing Capabilities for
+       Systems and Datastore Update Notifications, Section 5";
+  }
+  import iana-tls-profile {
+    prefix ianatp;
+    reference
+      "https://www.iana.org/assignments/iana-tls-profile";
+  }
+  import ietf-yang-semver {
+    prefix ysv;
+    reference
+      "I-D.ietf-netmod-yang-semver: YANG Semantic Versioning";
+  }
+
+  organization
+    "IETF NETCONF (Network Configuration) Working Group";
+  contact
+    "WG Web:   <https://datatracker.ietf.org/group/netconf/>
+     WG List:  <mailto:netconf@ietf.org>
+
+     Authors:  Qin Wu
+               <mailto:bill.wu@huawei.com>
+               Qiufang Ma
+               <mailto:maqiufang1@huawei.com>
+               Alex Huang Feng
+               <mailto:alex.huang-feng@t-systems.com>
+               Thomas Graf
+               <mailto:thomas.graf@swisscom.com>";
+  description
+    "This module defines an extension to YANG-Push
+     Notification Capabilities model that provides additional
+     transport specific capabilities for YANG notifications.
+
+     Copyright (c) 2026 IETF Trust and the persons identified as
+     authors of the code.  All rights reserved.
+
+     Redistribution and use in source and binary forms, with or
+     without modification, is permitted pursuant to, and subject
+     to the license terms contained in, the Revised BSD License
+     set forth in Section 4.c of the IETF Trust's Legal Provisions
+     Relating to IETF Documents
+     (https://trustee.ietf.org/license-info).
+
+     All revisions of IETF and IANA published modules can be found
+     at the YANG Parameters registry group
+     (https://www.iana.org/assignments/yang-parameters).
+
+     This version of this YANG module is part of RFC XXXX; see
+     the RFC itself for full legal notices.";
+
+  // RFC Ed.: update the ysv:version to "1.0.0" at publication
+  // and remove this note.
+  revision 2026-12-22 {
+    ysv:version "0.1.0";
+    description
+      "Initial revision.";
+    reference
+      "RFC XXXX: YANG Notification Transport Capabilities";
+  }
+
+  identity security-protocol {
+    description
+      "Base identity for YANG notifications security protocols
+       other than those represented by the TLS and DTLS version
+       types defined in iana-tls-profile.";
+  }
+
+  augment "/sysc:system-capabilities"
+        + "/notc:subscription-capabilities" {
+    description
+      "Adds subscription-related system level capabilities.";
+    container transport-capabilities {
+      description
+        "Specifies capabilities related to YANG notification
+         transports.";
+      list transport-capability {
+        key "transport-protocol";
+        description
+          "Indicates supported YANG notifications transport protocol
+           for Subscribed Notifications and YANG-Push. Defines the
+           supported transports, security protocols and supported
+           notification encodings.
+
+           Any listed security protocol version can be used with any
+           listed encoding format. Order of entries implies no
+           preference.";
+        reference
+          "RFC 8639: Subscription to YANG Notifications
+            (Subscribed Notifications)
+           RFC 8641: Subscription to YANG Notifications for
+            Datastore Updates (YANG-Push)";
+        leaf transport-protocol {
+          type identityref {
+            base sn:transport;
+          }
+          description
+            "Indicates the supported YANG notifications transport
+             protocol for Subscribed Notifications and YANG-Push.
+             Transport protocols are represented by identities
+             derived from the 'transport' identity defined in
+             Subscribed Notifications.";
+          reference
+          "RFC 8639: Subscription to YANG Notifications
+            (Subscribed Notifications)
+           RFC 8641: Subscription to YANG Notifications for
+            Datastore Updates (YANG-Push)";
+        }
+        leaf-list transport-security-protocol {
+          type union {
+            type ianatp:tls-version;
+            type ianatp:dtls-version;
+            type identityref {
+              base security-protocol;
+            }
+          }
+          description
+            "Indicates the supported YANG notifications security
+             protocol versions. TLS and DTLS versions are represented
+             using the types defined in the iana-tls-profile module.
+             Other security protocols are represented by identities
+             derived from the 'security-protocol' identity. Order
+             of entries implies no preference.";
+        }
+        leaf-list notification-encoding-format {
+          type identityref {
+            base sn:encoding;
+          }
+          description
+            "Indicates supported encoding formats for YANG
+             notifications. Encoding formats are represented by
+             identities derived from the 'encoding' identity
+             defined in Subscribed Notifications. Order of
+             entries implies no preference.";
+          reference
+            "RFC 8639: Subscription to YANG Notifications
+              (Subscribed Notifications)";
+        }
+      }
+    }
+  }
+}

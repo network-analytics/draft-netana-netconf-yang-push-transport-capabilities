@@ -168,7 +168,7 @@
             target="RFC8639" />.</t>
 
         <t>The terms "client" and "server" are used as defined in <xref
-            target="RFC8342" />.</t>
+            target="RFC7950"/>.</t>
 
         <t>The term "transport protocol" is used as defined by the "transport" identity in <xref
             target="RFC8639" /> and refers to the notification delivery protocol used to deliver
@@ -218,16 +218,23 @@
           the "udp-notif" transport identity. These identities can consequently be advertised
           as values of the "transport-protocol" leaf.</t>
 
-        <t>The same mechanism is used for notification encoding formats and security protocols.
-          The "notification-encoding-format" leaf-list uses identities derived from the "encoding"
-          identity defined in <xref target="RFC8639"/>. For example, <xref target="RFC8639"/>
-          defines the "encode-xml" and "encode-json" identities, while additional encodings
-          can be defined by other YANG data models. Similarly, security protocol versions are represented
-          by identities. This document uses the definitions from the module "iana-tls-profile" defined in
-          <xref section="5.3" target="RFC9761"/>.
-          New values can be introduced by defining new types in the "iana-tls-profile" module or
-          identities derived from the "security-protocol" base identity defined in the
-          "ietf-yp-transport-capabilities" module.</t>
+
+        <t>The "notification-encoding-format" leaf-list uses identities
+          derived from the "encoding" identity defined in
+          <xref target="RFC8639"/>. For example, <xref target="RFC8639"/>
+          defines the "encode-xml" and "encode-json" identities, while
+          additional encodings can be defined by other YANG modules.</t>
+
+        
+        <t>Security protocol versions are represented by a union of
+          enumeration types and an identityref. TLS and DTLS versions
+          are represented using the "tls-version" and "dtls-version"
+          types defined in the IANA-maintained "iana-tls-profile" module
+          <xref target="IANA-TLS-PROFILE"/>. New TLS and DTLS versions
+          can be introduced through updates to these enumeration types.
+          Other security protocols can be supported by defining identities
+          derived from the "security-protocol" base identity defined in
+          the "ietf-yp-transport-capabilities" module.</t>
 
         <t>The model defined in this document augments the System Capabilities
         model defined in <xref target="RFC9196"/>.</t>
@@ -272,7 +279,7 @@ module: ietf-yp-transport-capabilities
          listed encoding. Order of entries implies no preference.</t> -->
 
       <sourcecode type="yang" markers="true"
-        name="ietf-yp-transport-capabilities@2026-12-21.yang"><![CDATA[
+        name="ietf-yp-transport-capabilities@2026-12-22.yang"><![CDATA[
 module ietf-yp-transport-capabilities {
   yang-version 1.1;
   namespace
@@ -299,8 +306,7 @@ module ietf-yp-transport-capabilities {
   import iana-tls-profile {
     prefix ianatp;
     reference
-      "RFC 9761: Manufacturer Usage Description (MUD) for TLS
-       and DTLS Profiles for Internet of Things (IoT) Devices";
+      "https://www.iana.org/assignments/iana-tls-profile";
   }
   import ietf-yang-semver {
     prefix ysv;
@@ -327,12 +333,6 @@ module ietf-yp-transport-capabilities {
      Notification Capabilities model that provides additional
      transport specific capabilities for YANG notifications.
 
-     The key words 'MUST', 'MUST NOT', 'REQUIRED', 'SHALL', 'SHALL
-     NOT', 'SHOULD', 'SHOULD NOT', 'RECOMMENDED', 'NOT RECOMMENDED',
-     'MAY', and 'OPTIONAL' in this document are to be interpreted as
-     described in BCP 14 (RFC 2119) (RFC 8174) when, and only when,
-     they appear in all capitals, as shown here.
-
      Copyright (c) 2026 IETF Trust and the persons identified as
      authors of the code.  All rights reserved.
 
@@ -352,7 +352,7 @@ module ietf-yp-transport-capabilities {
 
   // RFC Ed.: update the ysv:version to "1.0.0" at publication
   // and remove this note.
-  revision 2026-12-21 {
+  revision 2026-12-22 {
     ysv:version "0.1.0";
     description
       "Initial revision.";
@@ -589,16 +589,23 @@ Email: wangw36@chinatelecom.cn</artwork>
       <xi:include href="https://xml.resource.org/public/rfc/bibxml/reference.RFC.7950.xml"/>
       <xi:include href="https://xml.resource.org/public/rfc/bibxml/reference.RFC.8174.xml"/>
       <xi:include href="https://xml.resource.org/public/rfc/bibxml/reference.RFC.8341.xml"/>
-      <xi:include href="https://xml.resource.org/public/rfc/bibxml/reference.RFC.8342.xml"/>
+      <!-- <xi:include href="https://xml.resource.org/public/rfc/bibxml/reference.RFC.8342.xml"/> -->
       <xi:include href="https://xml.resource.org/public/rfc/bibxml/reference.RFC.8639.xml"/>
       <xi:include href="https://xml.resource.org/public/rfc/bibxml/reference.RFC.8641.xml"/>
-      <xi:include href="https://xml.resource.org/public/rfc/bibxml/reference.RFC.9147.xml"/>
       <xi:include href="https://xml.resource.org/public/rfc/bibxml/reference.RFC.9195.xml"/>
       <xi:include href="https://xml.resource.org/public/rfc/bibxml/reference.RFC.9196.xml"/>
-      <xi:include href="https://xml.resource.org/public/rfc/bibxml/reference.RFC.9761.xml"/>
       <xi:include href="https://bib.ietf.org/public/rfc/bibxml-ids/reference.I-D.ietf-netmod-yang-semver.xml"/>
+      <reference anchor="IANA-TLS-PROFILE"
+      target="https://www.iana.org/assignments/iana-tls-profile">
+      <front>
+        <title>IANA TLS Profile YANG Module</title>
+        <author>
+          <organization>IANA</organization>
+        </author>
+      </front>
+    </reference>
     </references>
-    
+
     <references>
       <name>Informative References</name>
       <xi:include href="https://xml.resource.org/public/rfc/bibxml/reference.RFC.4252.xml"/>
@@ -610,6 +617,7 @@ Email: wangw36@chinatelecom.cn</artwork>
       <xi:include href="https://xml.resource.org/public/rfc/bibxml/reference.RFC.8340.xml"/>
       <xi:include href="https://xml.resource.org/public/rfc/bibxml/reference.RFC.8792.xml"/>
       <xi:include href="https://xml.resource.org/public/rfc/bibxml/reference.RFC.9000.xml"/>
+      <xi:include href="https://xml.resource.org/public/rfc/bibxml/reference.RFC.9147.xml"/>
       <xi:include href="https://xml.resource.org/public/rfc/bibxml/reference.RFC.9254.xml"/>
       <xi:include href="https://xml.resource.org/public/rfc/bibxml/reference.RFC.9846.xml"/>
       <xi:include href="https://xml.resource.org/public/rfc/bibxml/reference.RFC.9907.xml"/>
@@ -642,7 +650,7 @@ s"
   <content-schema>
     <module>ietf-system-capabilities@2022-02-17</module>
     <module>ietf-notification-capabilities@2022-02-17</module>
-    <module>ietf-yp-transport-capabilities@2026-12-21</module>
+    <module>ietf-yp-transport-capabilities@2026-12-22</module>
     <module>ietf-https-notif-transport@2026-06-30</module>
     <module>ietf-udp-notif-transport@2026-11-17</module>
     <module>ietf-subscribed-notifications@2019-09-09</module>
