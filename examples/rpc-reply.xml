@@ -4,6 +4,7 @@
   xmlns:hnt="urn:ietf:params:xml:ns:yang:ietf-https-notif-transport"
   xmlns:sn="urn:ietf:params:xml:ns:yang:ietf-subscribed-notifications"
   xmlns:unt="urn:ietf:params:xml:ns:yang:ietf-udp-notif-transport"
+  xmlns:yptc="urn:ietf:params:xml:ns:yang:ietf-yp-transport-capabilities"
   message-id="101">
   <data>
     <sysc:system-capabilities>
@@ -23,6 +24,7 @@
             <notification-encoding-format>unt:encode-cbor</notification-encoding-format>
             <transport-security-protocol>dtls12</transport-security-protocol>
             <transport-security-protocol>dtls13</transport-security-protocol>
+            <transport-security-protocol>yptc:no-security</transport-security-protocol>
           </transport-capability>
         </transport-capabilities>
       </notc:subscription-capabilities>

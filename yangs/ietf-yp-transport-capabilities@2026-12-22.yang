@@ -13,13 +13,15 @@ module ietf-yp-transport-capabilities {
     prefix sysc;
     reference
       "RFC 9196: YANG Modules Describing Capabilities for
-       Systems and Datastore Update Notifications, Section 4";
+                 Systems and Datastore Update Notifications,
+                 Section 4";
   }
   import ietf-notification-capabilities {
     prefix notc;
     reference
       "RFC 9196: YANG Modules Describing Capabilities for
-       Systems and Datastore Update Notifications, Section 5";
+                 Systems and Datastore Update Notifications,
+                 Section 5";
   }
   import iana-tls-profile {
     prefix ianatp;
@@ -29,13 +31,13 @@ module ietf-yp-transport-capabilities {
   import ietf-yang-semver {
     prefix ysv;
     reference
-      "I-D.ietf-netmod-yang-semver: YANG Semantic Versioning";
+      "RFC YYYY: YANG Semantic Versioning";
   }
 
   organization
     "IETF NETCONF (Network Configuration) Working Group";
   contact
-    "WG Web:   <https://datatracker.ietf.org/group/netconf/>
+    "WG Web:   https://datatracker.ietf.org/group/netconf/
      WG List:  <mailto:netconf@ietf.org>
 
      Authors:  Qin Wu
@@ -85,6 +87,15 @@ module ietf-yp-transport-capabilities {
        types defined in iana-tls-profile.";
   }
 
+  identity no-security {
+    base security-protocol;
+    description
+      "Indicates that the transport protocol can be used
+       without a security protocol. This identity is only
+       applicable to transport protocols that permit
+       operation without a security protocol.";
+  }
+
   augment "/sysc:system-capabilities"
         + "/notc:subscription-capabilities" {
     description
@@ -106,9 +117,9 @@ module ietf-yp-transport-capabilities {
            preference.";
         reference
           "RFC 8639: Subscription to YANG Notifications
-            (Subscribed Notifications)
+                     (Subscribed Notifications)
            RFC 8641: Subscription to YANG Notifications for
-            Datastore Updates (YANG-Push)";
+                     Datastore Updates (YANG-Push)";
         leaf transport-protocol {
           type identityref {
             base sn:transport;
@@ -121,9 +132,9 @@ module ietf-yp-transport-capabilities {
              Subscribed Notifications.";
           reference
           "RFC 8639: Subscription to YANG Notifications
-            (Subscribed Notifications)
+                     (Subscribed Notifications)
            RFC 8641: Subscription to YANG Notifications for
-            Datastore Updates (YANG-Push)";
+                     Datastore Updates (YANG-Push)";
         }
         leaf-list transport-security-protocol {
           type union {
@@ -138,8 +149,12 @@ module ietf-yp-transport-capabilities {
              protocol versions. TLS and DTLS versions are represented
              using the types defined in the iana-tls-profile module.
              Other security protocols are represented by identities
-             derived from the 'security-protocol' identity. Order
-             of entries implies no preference.";
+             derived from the 'security-protocol' identity.
+
+             Support for operation without a security protocol is
+             explicitly indicated by the 'no-security' identity.
+
+             Order of entries implies no preference.";
         }
         leaf-list notification-encoding-format {
           type identityref {
@@ -153,7 +168,7 @@ module ietf-yp-transport-capabilities {
              entries implies no preference.";
           reference
             "RFC 8639: Subscription to YANG Notifications
-              (Subscribed Notifications)";
+                       (Subscribed Notifications)";
         }
       }
     }

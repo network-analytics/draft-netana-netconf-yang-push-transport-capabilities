@@ -241,6 +241,13 @@
           derived from the "security-protocol" base identity defined in
           the "ietf-yp-transport-capabilities" module.</t>
 
+        <t>The "no-security" identity indicates that the transport
+          protocol can be used without a security protocol. This
+          identity can be advertised alongside security protocol
+          versions to indicate support for both secured and unsecured
+          communication. It is only applicable to transport protocols
+          that permit operation without a security protocol.</t>
+
         <t>The model defined in this document augments the System Capabilities
         model defined in <xref target="RFC9196"/>.</t>
 
@@ -375,6 +382,15 @@ module ietf-yp-transport-capabilities {
        types defined in iana-tls-profile.";
   }
 
+  identity no-security {
+    base security-protocol;
+    description
+      "Indicates that the transport protocol can be used
+       without a security protocol. This identity is only
+       applicable to transport protocols that permit
+       operation without a security protocol.";
+  }
+
   augment "/sysc:system-capabilities"
         + "/notc:subscription-capabilities" {
     description
@@ -428,8 +444,12 @@ module ietf-yp-transport-capabilities {
              protocol versions. TLS and DTLS versions are represented
              using the types defined in the iana-tls-profile module.
              Other security protocols are represented by identities
-             derived from the 'security-protocol' identity. Order
-             of entries implies no preference.";
+             derived from the 'security-protocol' identity.
+
+             Support for operation without a security protocol is
+             explicitly indicated by the 'no-security' identity.
+
+             Order of entries implies no preference.";
         }
         leaf-list notification-encoding-format {
           type identityref {
@@ -463,7 +483,7 @@ module ietf-yp-transport-capabilities {
 URI: urn:ietf:params:xml:ns:yang:ietf-yp-transport-capabilities
 Registrant Contact: The IESG.
 XML: N/A; the requested URI is an XML namespace.
-Reference: RFC XXXX]></artwork>
+Reference: RFC XXXX]]></artwork>
 
       </section>
 
@@ -535,11 +555,11 @@ Reference: RFC XXXX]]></artwork>
       <t>All protocol-accessible data nodes are read-only and cannot be modified. However,
         the 'transport-security-protocol' leaf-list exposes the security protocol versions
         supported by the server. This information can reveal aspects of the server's security
-        posture, including support for obsolete or deprecated protocol versions, and may
-        facilitate enumeration of the server's security capabilities. Access to this information
-        SHOULD therefore be restricted to authorized users using appropriate access control
-        mechanisms, such as NACM. This module inherits all the
-        security considerations of <xref target="RFC9196"/>.</t>
+        posture, including support for obsolete or deprecated protocol versions or operation
+        without a security protocol, and may facilitate enumeration of the server's security
+        capabilities. Access to this information SHOULD therefore be restricted to authorized
+        users using appropriate access control mechanisms, such as NACM. This module inherits
+        all the security considerations of <xref target="RFC9196"/>.</t>
     </section>
 
     <section>
@@ -580,7 +600,7 @@ Email: wangw36@chinatelecom.cn</artwork>
       <t>The authors would like to thank Mohamed Boucadair,
         Kent Watsen, Jan Lindblad, Reshad Rahman, Xiao Min, Per
         Andersson, Rob Wilton, Paul Aitken, Christian Huitema, David
-        Black and Mahesh Jethanandani for their review and valuable
+        Black, Mahesh Jethanandani, Jen Linkova and Éric Vyncke for their review and valuable
         comments.</t>
     </section>
   </middle>
@@ -595,7 +615,6 @@ Email: wangw36@chinatelecom.cn</artwork>
       <xi:include href="https://xml.resource.org/public/rfc/bibxml/reference.RFC.7950.xml"/>
       <xi:include href="https://xml.resource.org/public/rfc/bibxml/reference.RFC.8174.xml"/>
       <xi:include href="https://xml.resource.org/public/rfc/bibxml/reference.RFC.8341.xml"/>
-      <!-- <xi:include href="https://xml.resource.org/public/rfc/bibxml/reference.RFC.8342.xml"/> -->
       <xi:include href="https://xml.resource.org/public/rfc/bibxml/reference.RFC.8639.xml"/>
       <xi:include href="https://xml.resource.org/public/rfc/bibxml/reference.RFC.8641.xml"/>
       <xi:include href="https://xml.resource.org/public/rfc/bibxml/reference.RFC.9195.xml"/>
@@ -651,7 +670,9 @@ ties"
   xmlns:hnt="urn:ietf:params:xml:ns:yang:ietf-https-notif-transport"
   xmlns:sn="urn:ietf:params:xml:ns:yang:ietf-subscribed-notification\
 s"
-  xmlns:unt="urn:ietf:params:xml:ns:yang:ietf-udp-notif-transport">
+  xmlns:unt="urn:ietf:params:xml:ns:yang:ietf-udp-notif-transport"
+  xmlns:yptc="urn:ietf:params:xml:ns:yang:ietf-yp-transport-capabili\
+ties">
   <name>acme-router-notification-capabilities</name>
   <content-schema>
     <module>ietf-system-capabilities@2022-02-17</module>
@@ -691,6 +712,8 @@ ion-encoding-format>
 protocol>
             <transport-security-protocol>dtls13</transport-security-\
 protocol>
+            <transport-security-protocol>yptc:no-security</transport\
+-security-protocol>
           </transport-capability>
         </transport-capabilities>
       </notc:subscription-capabilities>
@@ -738,6 +761,8 @@ ties"
   xmlns:sn="urn:ietf:params:xml:ns:yang:ietf-subscribed-notification\
 s"
   xmlns:unt="urn:ietf:params:xml:ns:yang:ietf-udp-notif-transport"
+  xmlns:yptc="urn:ietf:params:xml:ns:yang:ietf-yp-transport-capabili\
+ties"
   message-id="101">
   <data>
     <sysc:system-capabilities>
@@ -766,6 +791,8 @@ ion-encoding-format>
 protocol>
             <transport-security-protocol>dtls13</transport-security-\
 protocol>
+            <transport-security-protocol>yptc:no-security</transport\
+-security-protocol>
           </transport-capability>
         </transport-capabilities>
       </notc:subscription-capabilities>
